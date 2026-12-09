@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dh0oj81pufivs"]
+
+[ext_resource type="Script" uid="uid://yd3nxxnm5buy" path="res://vertex_placer.gd" id="1_wck7u"]
+[ext_resource type="PackedScene" uid="uid://d1slh06k2v4si" path="res://vertex_marker.tscn" id="2_8lyxv"]
+[ext_resource type="Script" uid="uid://bbc37uuw71dri" path="res://delaunay_triangulator.gd" id="3_8lyxv"]
+[ext_resource type="PackedScene" uid="uid://dk0s0am66lnvo" path="res://edge_marker.tscn" id="4_mk88n"]
+
+[node name="DelaunayTriangulationDemo" type="Node2D" unique_id=1241094861]
+scale = Vector2(1e-05, 1e-05)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=820894571]
+limit_enabled = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1685061182]
+follow_viewport_enabled = true
+
+[node name="VertexPlacer" type="Node2D" parent="CanvasLayer" unique_id=540117793]
+script = ExtResource("1_wck7u")
+vertex_grid_snap = 16.0
+vertex_marker_scene = ExtResource("2_8lyxv")
+
+[node name="DelaunayTriangulator" type="Node2D" parent="CanvasLayer" unique_id=1265949527]
+script = ExtResource("3_8lyxv")
+edge_marker_scene = ExtResource("4_mk88n")
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=1713712566]
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="UserInterface" unique_id=1852007531]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+alignment = 2
+
+[node name="TriangulateButton" type="Button" parent="UserInterface/ButtonsContainer" unique_id=633431428]
+layout_mode = 2
+text = "Triangulate"
+
+[node name="ResetButton" type="Button" parent="UserInterface/ButtonsContainer" unique_id=1521373286]
+layout_mode = 2
+text = "Reset"
+
+[connection signal="placements_confirmed" from="CanvasLayer/VertexPlacer" to="CanvasLayer/DelaunayTriangulator" method="triangulate"]
+[connection signal="pressed" from="UserInterface/ButtonsContainer/TriangulateButton" to="CanvasLayer/VertexPlacer" method="confirm_placements"]
+[connection signal="pressed" from="UserInterface/ButtonsContainer/ResetButton" to="CanvasLayer/VertexPlacer" method="reset_placements"]
+[connection signal="pressed" from="UserInterface/ButtonsContainer/ResetButton" to="CanvasLayer/DelaunayTriangulator" method="reset_edges"]

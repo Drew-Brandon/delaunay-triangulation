@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://qyirdtdfnr55"]
+
+[ext_resource type="Script" uid="uid://bbc37uuw71dri" path="res://delaunay_triangulator.gd" id="1_x7dgv"]
+[ext_resource type="PackedScene" uid="uid://d1slh06k2v4si" path="res://vertex_marker.tscn" id="2_fhhgl"]
+[ext_resource type="PackedScene" uid="uid://dk0s0am66lnvo" path="res://edge_marker.tscn" id="3_3i384"]
+
+[node name="DelaunayVertices" type="Node2D" unique_id=21308358]
+script = ExtResource("1_x7dgv")
+points = PackedVector2Array(0, 0, 128, 0, 0, 128, 128, 128, 256, 64)
+vertex_marker_scene = ExtResource("2_fhhgl")
+edge_marker_scene = ExtResource("3_3i384")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1740957789]
+limit_enabled = false

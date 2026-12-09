@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dk0s0am66lnvo"]
+
+[node name="EdgeMarker" type="Line2D" unique_id=980726071]
+width = 1.0
+default_color = Color(0, 0, 0, 1)

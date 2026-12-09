@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d1slh06k2v4si"]
+
+[ext_resource type="Texture2D" uid="uid://ds5wnxleqmwaj" path="res://vertex.png" id="1_tru8y"]
+
+[node name="VertexMarker" type="Sprite2D" unique_id=384976752]
+z_index = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_tru8y")
