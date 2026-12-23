@@ -23,5 +23,5 @@ func triangulate(vertices: PackedVector2Array):
 		var vertex: DelaunayVertex = delaunay_plane.get_vertex_at(i)
 		
 		for j in range(0, vertex.get_connected_vertices_count()):
-			var connected = vertex.get_connected_vertex_at(j)
+			var connected: DelaunayVertex = vertex.get_edge_at(j).get_end_vertex()
 			add_edge_marker(vertex.get_position(), connected.get_position())

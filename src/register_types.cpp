@@ -5,6 +5,8 @@
 
 #include "register_types.h"
 #include "delaunay_plane.hpp"
+#include "delaunay_vertex.hpp"
+#include "delaunay_edge.hpp"
 
 using namespace godot;
 using namespace delaunay;
@@ -16,6 +18,7 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level) {
 
 	GDREGISTER_CLASS(DelaunayPlane);
 	GDREGISTER_CLASS(DelaunayVertex);
+	GDREGISTER_CLASS(DelaunayEdge);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {

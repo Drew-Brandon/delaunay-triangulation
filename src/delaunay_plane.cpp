@@ -1,7 +1,9 @@
+#include <godot_cpp/core/error_macros.hpp>
 #include <godot_cpp/core/object.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include "delaunay_plane.hpp"
 #include "delaunay_slice.hpp"
+#include "delaunay_vertex.hpp"
 
 using namespace std;
 using namespace godot;
@@ -47,22 +49,29 @@ void DelaunayPlane::set_vertices(const PackedVector2Array& vertices) {
     }
 }
 
-DelaunaySlice DelaunayPlane::triangulate_slice(int64_t start, int64_t end) {
+optional<DelaunaySlice> DelaunayPlane::triangulate_slice(int64_t start, int64_t end) {
     int64_t slice_size = end - start;
 
     switch (slice_size) {
-        case 3:
-            return DelaunaySlice(vertices[start], vertices[start + 1], vertices[start + 2]);
-        
         case 2:
-            return DelaunaySlice(vertices[start], vertices[start + 1]);
+            return DelaunaySlice::create_from_2_vertices(vertices[start], vertices[start + 1]);
+
+        case 3:
+            return DelaunaySlice::create_from_3_vertices(vertices[start], vertices[start + 1], vertices[start + 2]);
 
         default:
             int64_t middle = slice_size / 2 + start;
-            DelaunaySlice slice1 = triangulate_slice(start, middle);
-            DelaunaySlice slice2 = triangulate_slice(middle, end);
 
-            return DelaunaySlice::merge(slice1, slice2);
+            auto slice_result1 = triangulate_slice(start, middle);
+            ERR_FAIL_COND_V(!slice_result1.has_value(), {});
+
+            auto slice_result2 = triangulate_slice(middle, end);
+            ERR_FAIL_COND_V(!slice_result2.has_value(), {});
+            
+            auto merge_result = DelaunaySlice::merge(slice_result1.value(), slice_result2.value());
+            ERR_FAIL_COND_V(!merge_result.has_value(), {});
+
+            return merge_result.value();
     }
 }
 

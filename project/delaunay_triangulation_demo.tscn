@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d1slh06k2v4si" path="res://vertex_marker.tscn" id="2_8lyxv"]
 [ext_resource type="Script" uid="uid://bbc37uuw71dri" path="res://delaunay_triangulator.gd" id="3_8lyxv"]
 [ext_resource type="PackedScene" uid="uid://dk0s0am66lnvo" path="res://edge_marker.tscn" id="4_mk88n"]
+[ext_resource type="Script" uid="uid://di8uqrwcw87s7" path="res://test_script.gd" id="5_75f5c"]
 
 [node name="DelaunayTriangulationDemo" type="Node2D" unique_id=1241094861]
 scale = Vector2(1e-05, 1e-05)
@@ -41,6 +42,9 @@ text = "Triangulate"
 [node name="ResetButton" type="Button" parent="UserInterface/ButtonsContainer" unique_id=1521373286]
 layout_mode = 2
 text = "Reset"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1858362764]
+script = ExtResource("5_75f5c")
 
 [connection signal="placements_confirmed" from="CanvasLayer/VertexPlacer" to="CanvasLayer/DelaunayTriangulator" method="triangulate"]
 [connection signal="pressed" from="UserInterface/ButtonsContainer/TriangulateButton" to="CanvasLayer/VertexPlacer" method="confirm_placements"]
